@@ -1,0 +1,50 @@
+@model List<ZiyaliDairyMVC.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+}
+
+<section class="admin-page-section">
+    <div class="container">
+        <div class="admin-page-header">
+            <div>
+                <span>Yönetim Paneli</span>
+                <h1>Kategori Yönetimi</h1>
+                <p>Ürün kategorilerini buradan yönetebilirsiniz.</p>
+            </div>
+
+            <div class="admin-header-actions">
+                <a class="btn btn-success" asp-action="Create">Yeni Kategori Ekle</a>
+                <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Dashboard">Panele Dön</a>
+            </div>
+        </div>
+
+        <div class="admin-table-card">
+            <div class="table-responsive">
+                <table class="table align-middle admin-table">
+                    <thead>
+                        <tr>
+                            <th>Kategori Adı</th>
+                            <th>Açıklama</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td><strong>@category.Name</strong></td>
+                                <td>@category.Description</td>
+                                <td>
+                                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@category.Id">Düzenle</a>
+                                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@category.Id">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

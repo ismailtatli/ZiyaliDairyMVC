@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<section class="admin-page-section">
+    <div class="container">
+        <div class="admin-page-header">
+            <div>
+                <span>Yönetim Paneli</span>
+                <h1>Ziyali Yönetim Paneli</h1>
+                <p>Ürünleri, kategorileri ve iletişim mesajlarını buradan yönetebilirsiniz.</p>
+            </div>
+
+            <a class="btn btn-outline-danger" asp-controller="Admin" asp-action="Logout">
+                Çıkış Yap
+            </a>
+        </div>
+
+        <div class="row gy-4 mb-4">
+            <div class="col-md-4">
+                <div class="admin-stat-card">
+                    <span>Ürün Sayısı</span>
+                    <strong>@ViewBag.ProductCount</strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="admin-stat-card">
+                    <span>Kategori Sayısı</span>
+                    <strong>@ViewBag.CategoryCount</strong>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="admin-stat-card">
+                    <span>Mesaj Sayısı</span>
+                    <strong>@ViewBag.MessageCount</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-action-grid">
+            <a class="admin-action-card" asp-controller="AdminProducts" asp-action="Index">
+                <span>📦</span>
+                <h4>Ürünleri Yönet</h4>
+                <p>Ürün ekleme, düzenleme ve silme işlemleri.</p>
+            </a>
+
+            <a class="admin-action-card" asp-controller="AdminCategories" asp-action="Index">
+                <span>🏷️</span>
+                <h4>Kategorileri Yönet</h4>
+                <p>Ürün kategorilerini düzenleyin.</p>
+            </a>
+
+            <a class="admin-action-card" asp-controller="Admin" asp-action="Messages">
+                <span>✉️</span>
+                <h4>Mesajlar</h4>
+                <p>İletişim formundan gelen mesajları görüntüleyin.</p>
+            </a>
+        </div>
+    </div>
+</section>

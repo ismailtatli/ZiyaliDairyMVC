@@ -1,0 +1,72 @@
+@model ZiyaliDairyMVC.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<section class="page-header">
+    <div class="container">
+        <span>Ziyali Süt ve Süt Ürünleri</span>
+        <h1>İletişim</h1>
+        <p>Soru, öneri ve talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row gy-4">
+        <div class="col-lg-5">
+            <div class="contact-info-card">
+                <h3>İletişim Bilgileri</h3>
+
+                <p><strong>Telefon:</strong><br />0546 633 2675</p>
+                <p><strong>E-posta:</strong><br />info@ziyaalisut.com</p>
+                <p><strong>Web:</strong><br />www.ziyali.com.tr</p>
+                <p><strong>Instagram:</strong><br />ziyalitr</p>
+
+                <p>
+                    <strong>Adres:</strong><br />
+                    Örnek Mahallesi, Fikri Sönmez Caddesi,<br />
+                    Agena Park Evleri Sitesi, No: C/2GB,<br />
+                    Esenyurt / İstanbul
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="form-card">
+                <h3>Bize Mesaj Gönderin</h3>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+
+                <form asp-action="Index" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Ad Soyad</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mesaj</label>
+                        <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,24 @@
+@model ZiyaliDairyMVC.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Sil";
+}
+
+<h1>Ürün Sil</h1>
+
+<div class="alert alert-danger">
+    Bu ürünü silmek istediğine emin misiniz?
+</div>
+
+<ul>
+    <li><strong>Ürün Adı:</strong> @Model.Name</li>
+    <li><strong>Kategori:</strong> @Model.Category?.Name</li>
+    <li><strong>Fiyat:</strong> @Model.Price ₺</li>
+    <li><strong>Stok:</strong> @Model.StockQuantity</li>
+</ul>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+</form>

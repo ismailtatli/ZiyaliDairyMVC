@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Yönetim Girişi";
+}
+
+<section class="admin-login-section">
+    <div class="container">
+        <div class="admin-login-card">
+            <div class="admin-login-left">
+                <img src="~/images/ziyali-logo.png" alt="Ziyali Logo" class="admin-login-logo" />
+
+                <h1>Yönetim Girişi</h1>
+                <p>
+                    Ziyali Süt ve Süt Ürünleri yönetim paneline erişmek için giriş yapınız.
+                </p>
+
+                <div class="admin-demo-box">
+                    <strong>Demo Giriş Bilgileri</strong>
+                    <span>Kullanıcı adı: admin</span>
+                    <span>Şifre: 1234</span>
+                </div>
+            </div>
+
+            <div class="admin-login-right">
+                <h2>Giriş Yap</h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <form asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Kullanıcı Adı</label>
+                        <input type="text" name="username" class="form-control" placeholder="Kullanıcı adınızı girin" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Şifre</label>
+                        <input type="password" name="password" class="form-control" placeholder="Şifrenizi girin" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Giriş Yap
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

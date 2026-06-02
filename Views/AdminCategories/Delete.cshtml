@@ -1,0 +1,22 @@
+@model ZiyaliDairyMVC.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<h1>Kategori Sil</h1>
+
+<div class="alert alert-danger">
+    Bu kategoriyi silmek istediğinize emin misiniz?
+</div>
+
+<ul>
+    <li><strong>Kategori Adı:</strong> @Model.Name</li>
+    <li><strong>Açıklama:</strong> @Model.Description</li>
+</ul>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+</form>

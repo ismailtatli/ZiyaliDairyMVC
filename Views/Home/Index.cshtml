@@ -1,0 +1,230 @@
+@model List<ZiyaliDairyMVC.Models.Product>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <span class="hero-badge">Sütün doğal hali</span>
+
+                <h1>Ziyali Süt ve Süt Ürünleri</h1>
+
+                <p>
+                    Doğal çiftliklerden gelen güvenilir sütleri ve kendi imalatımız olan taze süt ürünlerini
+                    sofralarınıza ulaştırıyoruz.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-light btn-lg hero-main-btn" asp-controller="Products" asp-action="Index">
+                        Ürünleri İncele
+                    </a>
+
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Contact" asp-action="Index">
+                        Bize Ulaşın
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-card">
+                    <img src="~/images/ziyali-logo.png" alt="Ziyali Logo" class="hero-logo" />
+
+                    <p class="hero-card-text">
+                        Süt, yoğurt, kefir, ayran, kaymak, peynir çeşitleri ve sütlü tatlılar.
+                    </p>
+
+                    <div class="hero-product-tags">
+                        <span>Süt</span>
+                        <span>Yoğurt</span>
+                        <span>Kefir</span>
+                        <span>Ayran</span>
+                        <span>Kaymak</span>
+                        <span>Peynir</span>
+                        <span>Sütlü Tatlılar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container product-groups-section">
+    <div class="section-title">
+        <span>Ürünlerimiz</span>
+        <h2>Doğal ve Taze Ürün Grupları</h2>
+        <p>Ziyali markasıyla günlük tüketim için güvenilir süt ürünleri.</p>
+    </div>
+
+    <div class="row gy-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🥛</div>
+                <h4>Süt</h4>
+                <p>Günlük inek sütü ve Jersey süt çeşitleriyle doğal lezzet.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🥣</div>
+                <h4>Yoğurt</h4>
+                <p>İnek yoğurdu, Jersey yoğurdu ve manda yoğurdu çeşitleri.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h4>Kefir</h4>
+                <p>Yeşil şişede sunulan doğal 1 L kefir.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🥤</div>
+                <h4>Ayran</h4>
+                <p>1 L ve 250 ml mavi şişede doğal ayran çeşitleri.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🧈</div>
+                <h4>Kaymak ve Peynir</h4>
+                <p>Kahvaltı sofraları için kaymak ve peynir çeşitleri.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🍮</div>
+                <h4>Sütlü Tatlılar</h4>
+                <p>Günlük ve taze sütlü tatlı çeşitleri.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-products-section">
+    <div class="container">
+        <div class="section-title">
+            <span>Öne Çıkanlar</span>
+            <h2>Öne Çıkan Ürünler</h2>
+            <p>Ziyali Süt ve Süt Ürünleri’nin seçili ürünlerini inceleyebilirsiniz.</p>
+        </div>
+
+        <div class="row gy-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="featured-product-card">
+                        <div class="featured-product-image">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl" alt="@product.Name" />
+                            }
+                            else
+                            {
+                                <div class="product-placeholder">
+                                    <span>🥛</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="featured-product-content">
+                            <span>@product.Category?.Name</span>
+                            <h4>@product.Name</h4>
+
+                            <a class="btn btn-success btn-sm"
+                               asp-controller="Products"
+                               asp-action="Details"
+                               asp-route-id="@product.Id">
+                                Detaylı İncele
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-outline-success" asp-controller="Products" asp-action="Index">
+                Tüm Ürünleri Gör
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="brand-story-section">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <span class="section-mini-title">Kalite anlayışımız</span>
+                <h2>Doğal, taze ve güvenilir süt ürünleri</h2>
+                <p>
+                    Ziyali Süt ve Süt Ürünleri olarak doğal çiftliklerden gelen güvenilir sütleri
+                    müşterilerimizle buluşturuyor; yoğurt, ayran, kefir, kaymak ve sütlü tatlı
+                    çeşitlerimizi kendi imalatımız olarak hazırlıyoruz.
+                </p>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <h4>İletişim Bilgileri</h4>
+                    <p><strong>Telefon:</strong> 0546 633 2675</p>
+                    <p><strong>Web:</strong> www.ziyali.com.tr</p>
+                    <p><strong>Instagram:</strong> ziyalitr</p>
+                    <p><strong>Konum:</strong> Esenyurt / İstanbul</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container why-section">
+    <div class="section-title">
+        <span>Neden Ziyali?</span>
+        <h2>Güvenilir Marka Deneyimi</h2>
+        <p>Marka kimliğimizi kalite, tazelik ve müşteri memnuniyeti üzerine kuruyoruz.</p>
+    </div>
+
+    <div class="row gy-4">
+        <div class="col-md-3">
+            <div class="why-card">
+                <span>🌿</span>
+                <h5>Doğal Lezzet</h5>
+                <p>Süt ürünlerinde doğal lezzeti ön planda tutarız.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="why-card">
+                <span>🥛</span>
+                <h5>Taze Ürünler</h5>
+                <p>Günlük tüketime uygun ürün çeşitleri sunarız.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="why-card">
+                <span>✅</span>
+                <h5>Güvenilir Hizmet</h5>
+                <p>Müşteri memnuniyetini ön planda tutarız.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="why-card">
+                <span>📍</span>
+                <h5>Yerel Marka</h5>
+                <p>Esenyurt / İstanbul merkezli ulaşılabilir hizmet.</p>
+            </div>
+        </div>
+    </div>
+</section>
